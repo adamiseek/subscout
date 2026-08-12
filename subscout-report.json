@@ -1,0 +1,12 @@
+{
+  "domain": "10.80.175.112",
+  "source_counts": {
+    "hackertarget": 0,
+    "anubis": 0,
+    "otx": 0,
+    "crtsh": 0
+  },
+  "wildcard_dns": false,
+  "timestamp": "2026-08-12T20:25:29Z",
+  "subdomains": []
+}

@@ -183,6 +183,21 @@ def main():
     args = parser.parse_args()
 
     domain = args.domain.lower().strip()
+    is_ip = bool(re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", domain))
+    if is_ip:
+        ptr = None
+        try:
+            ptr = socket.gethostbyaddr(domain)[0]
+        except (socket.herror, socket.gaierror):
+            pass
+        print(f"[!] '{domain}' is an IP address, not a domain.")
+        print(f"    subscout finds *subdomains*, which only exist for domain names.")
+        if ptr:
+            print(f"    PTR: {ptr} — consider scanning '{ptr}' instead.")
+        else:
+            print("    No PTR record found.")
+        sys.exit(0)
+
     if not DOMAIN_RE.match(domain):
         sys.exit(f"[-] '{args.domain}' does not look like a domain.")
     sources = [s.strip() for s in args.sources.split(",") if s.strip() in SOURCES]
